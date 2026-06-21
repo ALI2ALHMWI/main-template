@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--body-font, "Tajawal", "Inter", sans-serif);
+  --font-serif: var(--heading-font, "Amiri", "Playfair Display", serif);
+
+  --color-primary: var(--color-primary-base);
+  --color-secondary: var(--color-secondary-base);
+  --color-accent: var(--color-accent-base);
+  --color-success: #4A7C59;
+  --color-error: #C94C4C;
+  
+  --color-background: var(--color-bg-base);
+  --color-surface: var(--color-surface-base);
+  --color-foreground: var(--color-fg-base);
+  --color-foreground-muted: var(--color-fg-muted);
+  --color-border: var(--color-border-base);
+}
+
+@layer base {
+  :root {
+    --color-primary-base: #E83C7A;
+    --color-secondary-base: #FDF2F7;
+    --color-accent-base: #D4AF37;
+    
+    --color-bg-base: #FFF8FB;
+    --color-surface-base: #FFFFFF;
+    --color-fg-base: #4A3A3A;
+    --color-fg-muted: #8B7B7B;
+    --color-border-base: #F5D6E5;
+  }
+
+  .dark {
+    --color-bg-base: #121212;
+    --color-surface-base: #1E1E1E;
+    --color-fg-base: #F8F5F0;
+    --color-fg-muted: #D9D9D9;
+    --color-border-base: #333333;
+  }
+}
+
+@layer utilities {
+  .clip-path-slant {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+  }
+}
+
+body {
+  @apply bg-background text-foreground font-sans transition-colors duration-300;
+  direction: var(--direction, ltr);
+  font-family: var(--body-font, "Tajawal", "Inter", system-ui, sans-serif);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif font-medium;
+  font-family: var(--heading-font, "Amiri", "Playfair Display", serif);
+  letter-spacing: 0;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+.font-calligraphy {
+  font-family: "Amiri", "Playfair Display", serif;
+}
