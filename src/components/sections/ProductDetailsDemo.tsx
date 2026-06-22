@@ -5,6 +5,7 @@ import { useAppContext } from '../../context/AppContext';
 import { formatPrice, OCCASIONS, PRODUCTS, WRAPPING_STYLES } from '../../resoundData';
 import SafeImage from '../ui/SafeImage';
 import ZoomableImage from '../ui/ZoomableImage';
+import luxuryGiftsImage from '../../assets/images/luxury_gifts_1780873711033.png';
 
 export default function ProductDetailsDemo() {
   const { t, language, wishlist, toggleWishlist, setCurrentView } = useAppContext();
@@ -15,7 +16,7 @@ export default function ProductDetailsDemo() {
   const [showShareOptions, setShowShareOptions] = useState(false);
   const [copied, setCopied] = useState(false);
   const product = PRODUCTS[1];
-  const galleryImages = [product.image, WRAPPING_STYLES[0].image, '/src/assets/images/luxury_gifts_1780873711033.png'];
+  const galleryImages = [product.image, WRAPPING_STYLES[0].image, luxuryGiftsImage];
   const selectedWrap = WRAPPING_STYLES.find((wrap) => wrap.id === giftWrapping) ?? WRAPPING_STYLES[0];
   const totalPrice = (product.price + selectedWrap.price) * quantity;
   const suitableOccasions = OCCASIONS.filter((occasion) => product.occasions.includes(occasion.id));

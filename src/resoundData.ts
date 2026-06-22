@@ -1,4 +1,8 @@
 import type { CardTemplate, Language, Occasion, Product, WrappingStyle } from './types';
+import giftWrappingImage from './assets/images/gift_wrapping_1780873727156.png';
+import luxuryFlowersImage from './assets/images/luxury_flowers_1780873684175.png';
+import luxuryGiftsImage from './assets/images/luxury_gifts_1780873711033.png';
+import luxuryPerfumesImage from './assets/images/luxury_perfumes_1780873697555.png';
 
 export const WHATSAPP_NUMBER = '971562078883';
 
@@ -12,7 +16,7 @@ export const CATEGORIES = [
   {
     id: 'perfume',
     title: { ar: 'عطور ومسك', en: 'Perfumes & Musk' },
-    image: '/src/assets/images/luxury_perfumes_1780873697555.png',
+    image: luxuryPerfumesImage,
   },
   {
     id: 'incense',
@@ -27,7 +31,7 @@ export const CATEGORIES = [
   {
     id: 'flowers',
     title: { ar: 'زهور وشموع', en: 'Flowers & Candles' },
-    image: '/src/assets/images/luxury_flowers_1780873684175.png',
+    image: luxuryFlowersImage,
   },
 ];
 
@@ -94,7 +98,7 @@ export const OCCASIONS: Occasion[] = [
     description: { ar: 'لمن تركوا أثرا لا ينسى، عبر عن امتنانك بلمسة فاخرة.', en: 'Express gratitude with a composed, memorable premium gift.' },
     emoji: '🏆',
     tags: ['شكر', 'تقدير', 'thanks'],
-    image: '/src/assets/images/luxury_gifts_1780873711033.png',
+    image: luxuryGiftsImage,
   },
   {
     id: 'quran_memorize',
@@ -125,7 +129,7 @@ export const PRODUCTS: Product[] = [
     name: { ar: 'ربع توله دهن عود كمبودي معتق', en: 'Aged Cambodian Oud Oil' },
     description: { ar: 'دهن عود كلاسيكي دافئ يدوم طويلا، مناسب للإهداءات الرسمية والحج والعمرة.', en: 'Warm aged oud with a deep traditional profile for formal, spiritual, and refined gifting.' },
     price: 190,
-    image: '/src/assets/images/luxury_perfumes_1780873697555.png',
+    image: luxuryPerfumesImage,
     category: { ar: 'عطور ومسك', en: 'Perfumes & Musk' },
     brand: 'Resound',
     occasions: ['thanks', 'hajj_umrah', 'new_home', 'wedding'],
@@ -203,7 +207,7 @@ export const PRODUCTS: Product[] = [
     name: { ar: 'باقة جوري وردي طبيعي مجفف', en: 'Preserved Pink Rose Bouquet' },
     description: { ar: 'باقة جوري طبيعي مجفف بتقنيات حديثة لتدوم كذكرى جميلة.', en: 'Preserved pink roses designed to last beautifully without water.' },
     price: 80,
-    image: '/src/assets/images/luxury_flowers_1780873684175.png',
+    image: luxuryFlowersImage,
     category: { ar: 'زهور وشموع', en: 'Flowers & Candles' },
     brand: 'Resound',
     occasions: ['wedding', 'graduation', 'get_well', 'birthday'],
@@ -229,7 +233,7 @@ export const WRAPPING_STYLES: WrappingStyle[] = [
     name: { ar: 'صندوق ريسوند الوردي المخملي', en: 'Resound Signature Pink Velvet Chest' },
     description: { ar: 'صندوق متين بلون ريسوند الوردي ومبطن بشريط ساتان وحشو داخلي رقيق.', en: 'A sturdy signature pink velvet chest with satin ribbon and soft interior padding.' },
     price: 45,
-    image: '/src/assets/images/gift_wrapping_1780873727156.png',
+    image: giftWrappingImage,
     colorName: { ar: 'وردي ريسوند', en: 'Resound Dusty Pink' },
   },
   {

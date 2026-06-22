@@ -1,5 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
+import brandHeroImage from '../../assets/images/brand_hero_1780873667975.png';
+import giftWrappingImage from '../../assets/images/gift_wrapping_1780873727156.png';
+import luxuryFlowersImage from '../../assets/images/luxury_flowers_1780873684175.png';
+import luxuryGiftsImage from '../../assets/images/luxury_gifts_1780873711033.png';
+import luxuryPerfumesImage from '../../assets/images/luxury_perfumes_1780873697555.png';
 
 interface SafeImageProps {
   src: string;
@@ -38,16 +43,16 @@ export default function SafeImage({ src, alt, containerClassName = '', imageClas
       const lowerAlt = alt.toLowerCase();
       const query = lowerSrc + ' ' + lowerAlt;
 
-      let fallbackUrl = '/src/assets/images/gift_wrapping_1780873727156.png';
+      let fallbackUrl = giftWrappingImage;
       
       if (query.includes('hero') || query.includes('background') || query.includes('banner')) {
-        fallbackUrl = '/src/assets/images/brand_hero_1780873667975.png';
+        fallbackUrl = brandHeroImage;
       } else if (query.includes('flower') || query.includes('rose') || query.includes('bouquet') || query.includes('peony') || query.includes('blossom') || query.includes('floral')) {
-        fallbackUrl = '/src/assets/images/luxury_flowers_1780873684175.png';
+        fallbackUrl = luxuryFlowersImage;
       } else if (query.includes('perfume') || query.includes('fragrance') || query.includes('oud') || query.includes('musk') || query.includes('bottle') || query.includes('scent')) {
-        fallbackUrl = '/src/assets/images/luxury_perfumes_1780873697555.png';
+        fallbackUrl = luxuryPerfumesImage;
       } else if (query.includes('gift') || query.includes('set') || query.includes('box') || query.includes('wrap') || query.includes('hamper')) {
-        fallbackUrl = '/src/assets/images/luxury_gifts_1780873711033.png';
+        fallbackUrl = luxuryGiftsImage;
       }
       
       setCurrentSrc(fallbackUrl);

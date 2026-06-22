@@ -3,6 +3,7 @@ import { useAppContext } from '../../context/AppContext';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import SafeImage from '../ui/SafeImage';
+import brandHeroImage from '../../assets/images/brand_hero_1780873667975.png';
 
 export default function Hero() {
   const { t, language, setCurrentView } = useAppContext();
@@ -13,7 +14,7 @@ export default function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <SafeImage 
-          src="/src/assets/images/brand_hero_1780873667975.png"
+          src={brandHeroImage}
           alt="Hero Background"
           containerClassName="w-full h-full"
         />
