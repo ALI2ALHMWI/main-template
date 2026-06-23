@@ -15,32 +15,22 @@ export default function Footer() {
     <footer className="bg-primary text-white pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
-          <div className="space-y-6">
-            <button onClick={() => setCurrentView('home')} className="font-serif inline-flex flex-col items-start text-start">
-              <span className="text-2xl font-bold tracking-widest uppercase text-white">
-                Res<span className="text-accent">♡</span>und
-              </span>
-              <span className="text-lg font-bold tracking-[0.2em] -mt-1 text-white">Gifts</span>
+          {/* Brand Section */}
+          <div className="space-y-6 text-start">
+            <button onClick={() => setCurrentView('home')} className="block w-fit">
+              <img 
+                src="/logo.png" 
+                alt="Resound Gifts Logo" 
+                className="h-16 w-auto object-contain brightness-0 invert"
+              />
             </button>
-            <p className="text-white/75 text-sm leading-relaxed max-w-xs">
+            <p className="text-white/75 text-sm leading-relaxed max-w-xs text-start">
               {t('footer.aboutText')}
             </p>
-            <p className="font-calligraphy text-accent text-2xl">{t('brand.slogan')}</p>
+            <p className="font-calligraphy text-accent text-2xl text-start">{t('brand.slogan')}</p>
           </div>
 
-          <div>
-            <h4 className="text-lg font-serif mb-6 text-white">{t('footer.links')}</h4>
-            <ul className="space-y-4 text-sm text-white/75">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <button onClick={link.action} className="hover:text-accent transition-colors text-start">
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
+          {/* Customer Care Section */}
           <div>
             <h4 className="text-lg font-serif mb-6 text-white">{t('footer.care')}</h4>
             <ul className="space-y-4 text-sm text-white/75">
@@ -62,6 +52,21 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* Quick Links Section */}
+          <div>
+            <h4 className="text-lg font-serif mb-6 text-white">{t('footer.links')}</h4>
+            <ul className="space-y-4 text-sm text-white/75">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <button onClick={link.action} className="hover:text-accent transition-colors text-start">
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Newsletter Section */}
           <div>
             <h4 className="text-lg font-serif mb-6 text-white">{t('footer.newsletter')}</h4>
             <p className="text-white/75 text-sm mb-4 leading-relaxed">

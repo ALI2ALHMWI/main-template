@@ -3,6 +3,7 @@ import { useAppContext } from '../../context/AppContext';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import SafeImage from '../ui/SafeImage';
+import HeroSearch from '../ui/HeroSearch';
 import homepageHeroImage from '../../assets/images/homepage_hero.png';
 
 export default function Hero() {
@@ -22,7 +23,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-[5] bg-black/40 dark:bg-black/60" />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <div className="relative z-10 mx-auto max-w-4xl translate-y-8 px-4 text-center">
         <motion.span 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,21 +50,24 @@ export default function Hero() {
           {t('brand.slogan')}
         </motion.div>
         
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light"
-        >
-          {t('hero.subtitle')}
-        </motion.p>
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
+         <motion.p 
+           initial={{ opacity: 0, y: 20 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ duration: 0.8, delay: 0.4 }}
+           className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light"
+         >
+           {t('hero.subtitle')}
+         </motion.p>
+         
+         <HeroSearch />
+         
+         <motion.div 
+           initial={{ opacity: 0, y: 20 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ duration: 0.8, delay: 0.6 }}
+           className="flex flex-col sm:flex-row items-center justify-center gap-4"
+         >
+
           <button onClick={() => setCurrentView('catalog')} className="bg-primary hover:bg-primary/90 text-white px-8 py-4 uppercase tracking-widest text-sm transition-all duration-300 w-full sm:w-auto">
             {t('hero.cta.shop')}
           </button>
