@@ -1,24 +1,16 @@
 import React from 'react';
-import { ShoppingBag, Search, User, Menu, Moon, Sun, Globe, Heart, Truck, X } from 'lucide-react';
+import { Menu, Moon, Sun, Globe, X, RotateCcw, Crown } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 
 export default function Navbar() {
-  const { language, setLanguage, theme, setTheme, t, wishlist, setCurrentView, setIsTrackingOpen } = useAppContext();
-  const [isScrolled, setIsScrolled] = React.useState(false);
+  const { language, setLanguage, theme, setTheme, t, setCurrentView, setIsPremiumModalOpen } = useAppContext();
   const [isMobileOpen, setIsMobileOpen] = React.useState(false);
-
-  React.useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const navItems = [
     { key: 'nav.home', view: 'home' },
     { key: 'nav.category', view: 'catalog' },
     { key: 'nav.trending', view: 'trending' },
     { key: 'nav.hot_offer', view: 'hot_offer' },
-    { key: 'nav.build', view: 'builder' },
   ] as const;
 
   const goTo = (view: typeof navItems[number]['view']) => {
@@ -26,95 +18,70 @@ export default function Navbar() {
     setIsMobileOpen(false);
   };
 
-  const textColor = isScrolled ? 'text-foreground' : 'text-white';
+  const textColor = 'text-foreground';
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-background/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center gap-4">
+    <nav className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 transition-all duration-300 pointer-events-none">
+      <div className="max-w-7xl mx-auto rounded-2xl border border-border/80 bg-background/95 backdrop-blur-md shadow-[0_18px_45px_-24px_rgba(232,60,122,0.45)] pointer-events-auto">
+        <div className="flex justify-between items-center gap-4 px-4 sm:px-5 lg:px-6 py-3">
           <div className="md:hidden flex flex-1 items-center">
             <button onClick={() => setIsMobileOpen(true)} className={`${textColor} hover:text-primary transition-colors`} title="Menu">
               <Menu size={24} />
             </button>
           </div>
 
-          <div className="flex-shrink-0 flex items-center justify-center flex-1 md:flex-none">
-            <a href="#" onClick={(e) => { e.preventDefault(); setCurrentView('home'); }} className="font-serif group text-center flex flex-col items-center">
-              <span className="text-2xl md:text-3xl font-bold tracking-widest uppercase text-primary transition-colors">
-                Res<span className="text-accent inline-block group-hover:scale-110 transition-transform">♡</span>und
-              </span>
-              <span className="text-lg md:text-xl font-bold tracking-[0.2em] -mt-1 text-primary">
-                Gifts
-              </span>
+          <div className="flex-shrink-0 flex items-center justify-start flex-1 md:flex-none">
+            <a href="#" onClick={(e) => { e.preventDefault(); setCurrentView('home'); }} className="block rounded-xl px-2 py-1 transition-colors hover:bg-secondary/70">
+              <img 
+                src="/logo.png" 
+                alt="Resound Gifts Logo" 
+                className="h-10 md:h-12 w-auto object-contain transition-transform hover:scale-105"
+              />
             </a>
           </div>
 
-          <div className="hidden md:flex flex-1 justify-center space-x-6 rtl:space-x-reverse items-center">
-            {navItems.slice(0, 4).map(({ key, view }) => (
-              <a
-                key={key}
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  goTo(view);
-                }}
-                className={`text-sm uppercase transition-colors hover:text-primary ${textColor}`}
-              >
-                {t(key)}
-              </a>
-            ))}
+          <div className="hidden md:flex flex-1 justify-center items-center gap-4">
+            <button 
+              onClick={() => setCurrentView('home')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all border bg-surface/85 text-foreground border-border shadow-sm hover:border-primary/35 hover:text-primary ${textColor}`}
+            >
+              <span>{language === 'en' ? 'Reset' : 'إعادة البدء'}</span>
+              <RotateCcw size={14} />
+            </button>
+
+            <button 
+              onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
+              className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all bg-[#FFE4E6] text-primary shadow-sm hover:bg-[#FFD1D6]"
+            >
+              <span>{language === 'en' ? 'عربي' : 'English'}</span>
+              <Globe size={14} />
+            </button>
           </div>
 
-          <div className="flex flex-1 justify-end items-center space-x-3 rtl:space-x-reverse">
-            <button
-              onClick={() => setIsTrackingOpen(true)}
-              className={`hover:text-primary hover:border-primary transition-colors flex items-center gap-1.5 text-xs uppercase font-serif border border-primary/40 px-2.5 py-1.5 font-medium ${textColor}`}
-              title={t('nav.track')}
+          <div className="hidden md:flex flex-1 justify-end items-center gap-6 rtl:space-x-reverse">
+            <button 
+              onClick={() => setIsPremiumModalOpen(true)}
+              className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all bg-[#FFE4E6] text-primary shadow-sm shadow-primary/10 hover:bg-[#FFD1D6]"
             >
-              <Truck size={14} className="text-primary" />
-              <span className="hidden leading-none sm:inline">{t('nav.track')}</span>
-            </button>
-            <button
-              onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
-              className={`flex items-center gap-1 text-xs uppercase hover:text-primary transition-colors ${textColor}`}
-              title="Switch language"
-            >
-              <Globe size={16} />
-              <span className="hidden sm:inline">{language === 'en' ? 'عربي' : 'EN'}</span>
-            </button>
-            <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} className={`hover:text-primary transition-colors ${textColor}`} title="Theme">
-              {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-            </button>
-            <button className={`hover:text-primary transition-colors hidden sm:block ${textColor}`} title="Search">
-              <Search size={20} />
-            </button>
-            <button className={`hover:text-primary transition-colors hidden sm:block relative ${textColor}`} title="Wishlist">
-              <Heart size={20} />
-              {wishlist.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-primary text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">
-                  {wishlist.length}
-                </span>
-              )}
-            </button>
-            <button className={`hover:text-primary transition-colors hidden sm:block ${textColor}`} title="Account">
-              <User size={20} />
-            </button>
-            <button onClick={() => setCurrentView('checkout')} className={`hover:text-primary transition-colors relative ${textColor}`} title="Cart">
-              <ShoppingBag size={20} />
-              <span className="absolute -top-1 -right-1 bg-primary text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">0</span>
+              <Crown size={14} />
+              <span>{language === 'en' ? 'Subscribe Premium' : 'اشترك بريميوم'}</span>
             </button>
 
-            <button
-              onClick={() => setCurrentView('builder')}
-              className={`hidden lg:flex items-center gap-2 px-4 py-2 rounded-full text-[10px] uppercase tracking-widest font-bold transition-all duration-300 ${
-                isScrolled ? 'bg-primary text-white hover:bg-primary/90 shadow-sm' : 'bg-white text-primary hover:bg-white/90 shadow-md'
-              }`}
-              title={t('nav.build')}
-            >
-              {t('nav.build')}
-            </button>
+            <div className="flex items-center gap-2">
+              {navItems.map(({ key, view }) => (
+                <a
+                  key={key}
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goTo(view);
+                  }}
+                  className={`rounded-full px-3 py-2 text-sm font-medium transition-all hover:bg-secondary hover:text-primary ${textColor}`}
+                >
+                  {t(key)}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -136,15 +103,6 @@ export default function Navbar() {
                   {t(key)}
                 </button>
               ))}
-              <button
-                onClick={() => {
-                  setIsTrackingOpen(true);
-                  setIsMobileOpen(false);
-                }}
-                className="w-full text-start px-4 py-3 rounded-lg hover:bg-secondary text-foreground font-medium"
-              >
-                {t('nav.track')}
-              </button>
             </div>
 
             <div className="mt-auto grid grid-cols-2 gap-3">

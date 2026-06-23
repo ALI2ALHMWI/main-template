@@ -19,6 +19,7 @@ import Footer from './components/layout/Footer';
 import { motion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import TrackOrderModal from './components/ui/TrackOrderModal';
+import PremiumModal from './components/ui/PremiumModal';
 import { getWhatsAppUrl } from './resoundData';
 
 export default function App() {
@@ -37,7 +38,9 @@ function AppContent() {
     language,
     isTrackingOpen,
     setIsTrackingOpen,
-    trackingOrderId
+    trackingOrderId,
+    isPremiumModalOpen,
+    setIsPremiumModalOpen
   } = useAppContext();
 
   React.useEffect(() => {
@@ -108,6 +111,12 @@ function AppContent() {
         isOpen={isTrackingOpen}
         onClose={() => setIsTrackingOpen(false)}
         initialOrderId={trackingOrderId}
+      />
+
+      {/* Premium Subscription Modal */}
+      <PremiumModal 
+        isOpen={isPremiumModalOpen} 
+        onClose={() => setIsPremiumModalOpen(false)} 
       />
     </div>
   );

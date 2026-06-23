@@ -16,6 +16,8 @@ interface AppContextType {
   setIsTrackingOpen: (open: boolean) => void;
   trackingOrderId: string;
   setTrackingOrderId: (id: string) => void;
+  isPremiumModalOpen: boolean;
+  setIsPremiumModalOpen: (open: boolean) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -27,6 +29,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [currentView, setCurrentView] = useState<View>('home');
   const [isTrackingOpen, setIsTrackingOpen] = useState(false);
   const [trackingOrderId, setTrackingOrderId] = useState('');
+  const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -68,7 +71,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       isTrackingOpen,
       setIsTrackingOpen,
       trackingOrderId,
-      setTrackingOrderId
+      setTrackingOrderId,
+      isPremiumModalOpen,
+      setIsPremiumModalOpen
     }}>
       {children}
     </AppContext.Provider>
